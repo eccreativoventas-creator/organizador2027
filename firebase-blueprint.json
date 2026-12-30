@@ -1,0 +1,491 @@
+{
+  "entities": {
+    "PlannerSettings": {
+      "title": "PlannerSettings",
+      "description": "Configuración general del espacio de trabajo de un creador en Content Estudio.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID del propietario autenticado."
+        },
+        "stickyNotes": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Notas rápidas del tablero creativo."
+        },
+        "monthlyGoal": {
+          "type": "number",
+          "description": "Meta mensual de ingresos."
+        },
+        "migratedFromLocal": {
+          "type": "boolean",
+          "description": "Indica si ya se realizó la migración inicial desde localStorage."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de creación en servidor."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de última actualización en servidor."
+        }
+      },
+      "required": [
+        "ownerId",
+        "stickyNotes",
+        "monthlyGoal",
+        "migratedFromLocal",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlannerTask": {
+      "title": "PlannerTask",
+      "description": "Tarea o contenido programado dentro del planificador.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "type": {
+          "type": "string",
+          "enum": ["fotografia", "edicion", "video", "diseno", "copy", "publicacion", "otro"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["inicio", "comienzo", "terminado"]
+        },
+        "year": {
+          "type": "number"
+        },
+        "month": {
+          "type": "number"
+        },
+        "day": {
+          "type": "number"
+        },
+        "startTime": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^([0-9]{2}:[0-9]{2})?$"
+        },
+        "endTime": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^([0-9]{2}:[0-9]{2})?$"
+        },
+        "platforms": {
+          "type": "array",
+          "description": "Hasta 6 redes objetivo."
+        },
+        "platformsDone": {
+          "type": "array",
+          "description": "Hasta 6 redes publicadas."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "designStatus": {
+          "type": "string",
+          "enum": ["pendiente", "en_proceso", "atorado", "listo"]
+        },
+        "copyStatus": {
+          "type": "string",
+          "enum": ["pendiente", "en_proceso", "atorado", "listo"]
+        },
+        "publicationStatus": {
+          "type": "string",
+          "enum": ["pendiente", "revision", "programado", "publicado"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["alta", "media", "baja"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "type",
+        "status",
+        "year",
+        "month",
+        "day",
+        "startTime",
+        "endTime",
+        "platforms",
+        "platformsDone",
+        "notes",
+        "designStatus",
+        "copyStatus",
+        "publicationStatus",
+        "priority",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PreChecklistItem": {
+      "title": "PreChecklistItem",
+      "description": "Ítem reutilizable de checklist pre-publicación.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["general", "instagram", "tiktok", "youtube", "pinterest", "facebook", "threads"]
+        },
+        "done": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "text", "platform", "done", "createdAt", "updatedAt"]
+    },
+    "IncomeRecord": {
+      "title": "IncomeRecord",
+      "description": "Registro de ingreso mensual o por proyecto.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "amount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["cobrado", "pendiente"]
+        },
+        "type": {
+          "type": "string",
+          "enum": ["fotografia", "edicion", "video", "diseno", "copy", "publicacion", "otro"]
+        },
+        "year": {
+          "type": "number"
+        },
+        "month": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "amount", "status", "type", "year", "month", "createdAt", "updatedAt"]
+    },
+    "ResourceItem": {
+      "title": "ResourceItem",
+      "description": "Carpeta de Google Drive o enlace de referencia.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["drive", "content"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "tag": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 1000,
+          "pattern": "^$|^https?://"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "kind", "name", "tag", "url", "createdAt", "updatedAt"]
+    },
+    "ClientRecord": {
+      "title": "ClientRecord",
+      "description": "Cliente activo, en pausa o finalizado (PII privada del propietario).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "brand": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "service": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "contact": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "budget": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["activo", "pausa", "finalizado"]
+        },
+        "nextDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "brand",
+        "service",
+        "contact",
+        "budget",
+        "status",
+        "nextDate",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CollabRecord": {
+      "title": "CollabRecord",
+      "description": "Colaboración con marca.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "type": {
+          "type": "string",
+          "enum": ["pagada", "intercambio", "ugc", "embajadora"]
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["instagram", "tiktok", "youtube", "pinterest", "facebook", "threads"]
+        },
+        "deliverables": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "amount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["negociacion", "confirmada", "en_produccion", "publicada", "cancelada"]
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "contact": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "brand",
+        "type",
+        "platform",
+        "deliverables",
+        "amount",
+        "status",
+        "dueDate",
+        "contact",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProjectLeadRecord": {
+      "title": "ProjectLeadRecord",
+      "description": "Oportunidad de futuro cliente, prospecto o futura colaboración.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["futuro_cliente", "prospecto", "futura_colaboracion"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["alta", "media", "baja"]
+        },
+        "estimatedValue": {
+          "type": "number"
+        },
+        "contact": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "targetDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "stage",
+        "priority",
+        "estimatedValue",
+        "contact",
+        "targetDate",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingsId}": {
+      "schema": { "$ref": "#/entities/PlannerSettings" },
+      "description": "Configuración y notas rápidas privadas por usuario."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/PlannerTask" },
+      "description": "Tareas y contenidos privados por usuario."
+    },
+    "/users/{userId}/preChecklists/{itemId}": {
+      "schema": { "$ref": "#/entities/PreChecklistItem" },
+      "description": "Ítems del checklist pre-publicación por usuario."
+    },
+    "/users/{userId}/incomes/{incomeId}": {
+      "schema": { "$ref": "#/entities/IncomeRecord" },
+      "description": "Ingresos registrados por usuario."
+    },
+    "/users/{userId}/resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/ResourceItem" },
+      "description": "Carpetas de Google Drive y enlaces guardados por usuario."
+    },
+    "/users/{userId}/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/ClientRecord" },
+      "description": "Directorio privado de clientes (contiene contacto/PII)."
+    },
+    "/users/{userId}/collaborations/{collabId}": {
+      "schema": { "$ref": "#/entities/CollabRecord" },
+      "description": "Colaboraciones con marcas privadas por usuario."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectLeadRecord" },
+      "description": "Pipeline de futuros clientes, prospectos y futuras colaboraciones."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Creator Studio Planner",
+  "description": "Organizador web interactivo para creadores de contenido con tablero Kanban, agenda por horarios, checklist de plataformas, dictado por voz, control de ingresos y hub de Drive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

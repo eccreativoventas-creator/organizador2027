@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pink-hot: #ff4791;
+  --color-pink-soft: #ffd6e8;
+  --color-pink-pale: #fff0f6;
+  --color-lime-pop: #d9f95f;
+  --color-lime-soft: #ecff9e;
+  --color-sky-pop: #bce7fa;
+  --color-sky-pale: #e7f7fe;
+  --color-lilac-pop: #e5d4ff;
+  --color-lilac-pale: #f4ecff;
+  --color-butter: #fff3b0;
+  --color-butter-pale: #fff8d6;
+  --color-ink: #18181b;
+  --color-muted: #52525b;
+  --font-serif-editorial: "Playfair Display", Georgia, serif;
+  --font-sans-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans-body);
+    color: var(--color-ink);
+    background-color: #fafafc;
+    background-image:
+      linear-gradient(to right, #e8ebf0 1px, transparent 1px),
+      linear-gradient(to bottom, #e8ebf0 1px, transparent 1px);
+    background-size: 26px 26px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2.5px solid #ff4791;
+    outline-offset: 2px;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif-editorial);
+  letter-spacing: -0.025em;
+}
+
+.bg-hero-grid {
+  background-image:
+    linear-gradient(to right, #f0f2f5 1px, transparent 1px),
+    linear-gradient(to bottom, #f0f2f5 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bg-voice-bar {
+  background: linear-gradient(90deg, #fff0f6 0%, #fff9d6 50%, #e7f7fe 100%);
+}
+
+.shadow-shell {
+  box-shadow: 7px 7px 0px #18181b;
+}
+
+.shadow-pop {
+  box-shadow: 4px 4px 0px #18181b;
+}
+
+.shadow-pop-sm {
+  box-shadow: 2.5px 2.5px 0px #18181b;
+}
+
+.shadow-pop-xs {
+  box-shadow: 2px 2px 0px #18181b;
+}
+
+.shadow-pop-modal {
+  box-shadow: 8px 8px 0px #18181b;
+}
+
+.shadow-pop-toast {
+  box-shadow: 4px 4px 0px #ff4791;
+}
+
+.btn-pop {
+  transition:
+    transform 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.15s ease;
+}
+
+.btn-pop:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 3.5px 0px #18181b;
+}
+
+.btn-pop:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #18181b;
+}
+
+@keyframes pulseMic {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(239, 68, 68, 0.6),
+      2.5px 2.5px 0px #18181b;
+  }
+  70% {
+    box-shadow:
+      0 0 0 12px rgba(239, 68, 68, 0),
+      2.5px 2.5px 0px #18181b;
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(239, 68, 68, 0),
+      2.5px 2.5px 0px #18181b;
+  }
+}
+
+.mic-listening {
+  animation: pulseMic 1.2s infinite;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-in {
+  animation: panelFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sticky-paperclip {
+  position: absolute;
+  top: -16px;
+  right: 24px;
+  width: 24px;
+  height: 44px;
+  border: 3.5px solid #52525b;
+  border-radius: 14px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.sticky-paperclip::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 4px;
+  width: 9px;
+  height: 26px;
+  border: 3px solid #52525b;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mic-listening,
+  .animate-panel-in {
+    animation: none;
+  }
+  .btn-pop {
+    transition: none;
+  }
+}
